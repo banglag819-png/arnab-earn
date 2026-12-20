@@ -1,0 +1,429 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // -------------------------------------------------------------------------
+    // Helper Functions
+    // -------------------------------------------------------------------------
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (
+          'email' in request.auth.token
+          && 'email_verified' in request.auth.token
+          && request.auth.token.email == 'banglag819@gmail.com'
+          && request.auth.token.email_verified == true
+        )
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.matches('^[a-zA-Z0-9_-]{1,128}$');
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidHttpsUrl(val, allowEmpty) {
+      return val is string
+        && val.size() <= 1000
+        && ((allowEmpty && val.size() == 0) || val.matches('^https://[^\\s]+$'));
+    }
+
+    function isNotFutureTimestamp(val) {
+      return val is timestamp && val <= request.time;
+    }
+
+    // -------------------------------------------------------------------------
+    // Domain Validators
+    // -------------------------------------------------------------------------
+
+    function isValidUserProfile(userId, data) {
+      let allowedKeys = [
+        'userId',
+        'displayName',
+        'email',
+        'bio',
+        'photoUrl',
+        'demoCoins',
+        'videosCompleted',
+        'withdrawRequestCount',
+        'createdAt',
+        'updatedAt'
+      ];
+      return data.keys().hasAll([
+          'userId',
+          'displayName',
+          'email',
+          'demoCoins',
+          'videosCompleted',
+          'withdrawRequestCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly(allowedKeys)
+        && data.userId == userId
+        && isValidString(data.displayName, 1, 120)
+        && data.displayName.matches('^[\\s\\S]*\\S[\\s\\S]*$')
+        && data.email is string
+        && data.email.size() <= 254
+        && (!('email' in request.auth.token) || data.email == request.auth.token.email)
+        && (!('bio' in data) || isValidString(data.bio, 0, 160))
+        && (!('photoUrl' in data) || isValidHttpsUrl(data.photoUrl, true))
+        && data.demoCoins is int
+        && data.demoCoins >= 0
+        && data.demoCoins <= 10000000
+        && data.videosCompleted is int
+        && data.videosCompleted >= 0
+        && data.videosCompleted <= 5000000
+        && data.demoCoins == data.videosCompleted * 2
+        && data.withdrawRequestCount is int
+        && data.withdrawRequestCount >= 0
+        && data.withdrawRequestCount <= 100000
+        && isNotFutureTimestamp(data.createdAt)
+        && isNotFutureTimestamp(data.updatedAt);
+    }
+
+    function isValidUserWalletTransition(oldData, newData) {
+      let isReset = newData.demoCoins == 0
+        && newData.videosCompleted == 0
+        && newData.withdrawRequestCount == 0;
+      let isEarnStep = (newData.demoCoins - oldData.demoCoins == 2)
+        && (newData.videosCompleted - oldData.videosCompleted == 1)
+        && (newData.withdrawRequestCount == oldData.withdrawRequestCount);
+      let isWithdrawStep = (newData.demoCoins == oldData.demoCoins)
+        && (newData.videosCompleted == oldData.videosCompleted)
+        && (newData.withdrawRequestCount - oldData.withdrawRequestCount == 1)
+        && oldData.demoCoins >= 1000;
+      let isProfileOnly = (newData.demoCoins == oldData.demoCoins)
+        && (newData.videosCompleted == oldData.videosCompleted)
+        && (newData.withdrawRequestCount == oldData.withdrawRequestCount);
+      return isReset || isEarnStep || isWithdrawStep || isProfileOnly;
+    }
+
+    function isValidActivity(userId, data) {
+      let allowedKeys = [
+        'userId',
+        'type',
+        'coinsDelta',
+        'amountBdt',
+        'paymentMethod',
+        'phoneNumber',
+        'title',
+        'videoId',
+        'createdAt'
+      ];
+      return data.keys().hasAll([
+          'userId',
+          'type',
+          'coinsDelta',
+          'amountBdt',
+          'paymentMethod',
+          'phoneNumber',
+          'title',
+          'createdAt'
+        ])
+        && data.keys().hasOnly(allowedKeys)
+        && data.userId == userId
+        && data.type in ['EARN', 'WITHDRAW_DEMO']
+        && data.coinsDelta is int
+        && (data.amountBdt is int || data.amountBdt is float)
+        && (
+          (data.type == 'EARN' && data.coinsDelta == 2 && data.amountBdt >= 0.19 && data.amountBdt <= 0.21)
+          || (data.type == 'WITHDRAW_DEMO' && data.coinsDelta == 0 && data.amountBdt >= 100.0 && data.amountBdt <= 1000000.0)
+        )
+        && isValidString(data.paymentMethod, 0, 40)
+        && isValidString(data.phoneNumber, 0, 40)
+        && (data.type != 'WITHDRAW_DEMO' || data.phoneNumber.matches('^01[3-9][0-9]{8}$'))
+        && isValidString(data.title, 1, 160)
+        && (!('videoId' in data) || isValidString(data.videoId, 1, 128))
+        && isNotFutureTimestamp(data.createdAt);
+    }
+
+    function isValidClaimedVideo(userId, videoId, data) {
+      return data.keys().hasAll(['userId', 'videoId', 'coinsAwarded', 'claimedAt'])
+        && data.keys().hasOnly(['userId', 'videoId', 'coinsAwarded', 'claimedAt'])
+        && data.userId == userId
+        && data.videoId == videoId
+        && data.coinsAwarded == 2
+        && isNotFutureTimestamp(data.claimedAt);
+    }
+
+    function isValidManagedVideo(data, isCreate) {
+      let allowedKeys = [
+        'title',
+        'description',
+        'videoUrl',
+        'thumbnailUrl',
+        'sourceType',
+        'category',
+        'creatorName',
+        'sponsored',
+        'published',
+        'rightsConfirmed',
+        'createdBy',
+        'createdAt',
+        'updatedAt'
+      ];
+      return data.keys().hasAll(allowedKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && isValidString(data.title, 3, 160)
+        && isValidString(data.description, 0, 2000)
+        && isValidHttpsUrl(data.videoUrl, false)
+        && isValidHttpsUrl(data.thumbnailUrl, true)
+        && data.sourceType in ['PEXELS', 'PIXABAY', 'CREATOR']
+        && isValidString(data.category, 1, 60)
+        && isValidString(data.creatorName, 0, 120)
+        && data.sponsored is bool
+        && data.published is bool
+        && data.rightsConfirmed == true
+        && isValidString(data.createdBy, 1, 128)
+        && (!isCreate || data.createdBy == request.auth.uid)
+        && isNotFutureTimestamp(data.createdAt)
+        && isNotFutureTimestamp(data.updatedAt);
+    }
+
+    function isValidWithdrawalRequestCreate(data) {
+      let allowedKeys = [
+        'userId',
+        'userDisplayName',
+        'userEmail',
+        'paymentMethod',
+        'demoNumber',
+        'coinsRequested',
+        'amountBdt',
+        'status',
+        'demoOnly',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ];
+      return data.keys().hasAll(allowedKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && data.userId == request.auth.uid
+        && isValidString(data.userDisplayName, 1, 120)
+        && data.userEmail is string
+        && data.userEmail.size() <= 254
+        && (!('email' in request.auth.token) || data.userEmail == request.auth.token.email)
+        && data.paymentMethod in ['বিকাশ', 'নগদ']
+        && data.demoNumber is string
+        && data.demoNumber.matches('^01[3-9][0-9]{8}$')
+        && data.coinsRequested is int
+        && data.coinsRequested >= 1000
+        && data.coinsRequested <= 10000000
+        && (data.amountBdt is int || data.amountBdt is float)
+        && data.amountBdt >= 100.0
+        && data.amountBdt <= 1000000.0
+        && data.amountBdt >= (data.coinsRequested / 10.0) - 0.05
+        && data.amountBdt <= (data.coinsRequested / 10.0) + 0.05
+        && data.status == 'PENDING'
+        && data.demoOnly == true
+        && data.adminNote == ''
+        && isNotFutureTimestamp(data.createdAt)
+        && isNotFutureTimestamp(data.updatedAt);
+    }
+
+    function isValidWithdrawalRequestReview(oldData, newData) {
+      return newData.diff(oldData).affectedKeys().hasOnly([
+          'status',
+          'adminNote',
+          'updatedAt',
+          'reviewedAt',
+          'reviewedBy'
+        ])
+        && newData.userId == oldData.userId
+        && newData.userDisplayName == oldData.userDisplayName
+        && newData.userEmail == oldData.userEmail
+        && newData.paymentMethod == oldData.paymentMethod
+        && newData.demoNumber == oldData.demoNumber
+        && newData.coinsRequested == oldData.coinsRequested
+        && newData.amountBdt == oldData.amountBdt
+        && newData.demoOnly == true
+        && newData.createdAt == oldData.createdAt
+        && newData.status in ['PENDING', 'APPROVED', 'REJECTED']
+        && isValidString(newData.adminNote, 0, 300)
+        && newData.reviewedBy == request.auth.uid
+        && isNotFutureTimestamp(newData.updatedAt)
+        && isNotFutureTimestamp(newData.reviewedAt);
+    }
+
+    function isValidSupportTicketCreate(data) {
+      let allowedKeys = [
+        'userId',
+        'userDisplayName',
+        'userEmail',
+        'category',
+        'subject',
+        'message',
+        'status',
+        'demoOnly',
+        'adminReply',
+        'createdAt',
+        'updatedAt'
+      ];
+      return data.keys().hasAll(allowedKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && data.userId == request.auth.uid
+        && isValidString(data.userDisplayName, 1, 120)
+        && data.userEmail is string
+        && data.userEmail.size() <= 254
+        && (!('email' in request.auth.token) || data.userEmail == request.auth.token.email)
+        && data.category in ['GENERAL', 'DEMO_COINS', 'WITHDRAWAL', 'ACCOUNT', 'BUG']
+        && isValidString(data.subject, 3, 120)
+        && isValidString(data.message, 10, 1500)
+        && data.status == 'OPEN'
+        && data.demoOnly == true
+        && data.adminReply == ''
+        && isNotFutureTimestamp(data.createdAt)
+        && isNotFutureTimestamp(data.updatedAt);
+    }
+
+    function isValidSupportTicketReply(oldData, newData) {
+      return newData.diff(oldData).affectedKeys().hasOnly([
+          'status',
+          'adminReply',
+          'updatedAt',
+          'repliedAt',
+          'repliedBy'
+        ])
+        && newData.userId == oldData.userId
+        && newData.userDisplayName == oldData.userDisplayName
+        && newData.userEmail == oldData.userEmail
+        && newData.category == oldData.category
+        && newData.subject == oldData.subject
+        && newData.message == oldData.message
+        && newData.demoOnly == true
+        && newData.createdAt == oldData.createdAt
+        && newData.status in ['OPEN', 'IN_PROGRESS', 'RESOLVED']
+        && isValidString(newData.adminReply, 0, 500)
+        && newData.repliedBy == request.auth.uid
+        && isNotFutureTimestamp(newData.updatedAt)
+        && isNotFutureTimestamp(newData.repliedAt);
+    }
+
+    // -------------------------------------------------------------------------
+    // Collections
+    // -------------------------------------------------------------------------
+
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(userId, request.resource.data)
+        && request.resource.data.demoCoins == 0
+        && request.resource.data.videosCompleted == 0
+        && request.resource.data.withdrawRequestCount == 0;
+      allow update: if isOwner(userId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName',
+          'email',
+          'bio',
+          'photoUrl',
+          'demoCoins',
+          'videosCompleted',
+          'withdrawRequestCount',
+          'updatedAt'
+        ])
+        && isValidUserProfile(userId, request.resource.data)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && isValidUserWalletTransition(resource.data, request.resource.data);
+      allow delete: if false;
+
+      match /activities/{activityId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(activityId)
+          && isValidActivity(userId, request.resource.data);
+        allow update: if false;
+        allow delete: if isOwner(userId);
+      }
+
+      match /claimedVideos/{videoId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidId(videoId)
+          && isValidClaimedVideo(userId, videoId, request.resource.data);
+        allow update: if false;
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    match /managedVideos/{videoId} {
+      allow get, list: if isSignedIn() && (resource.data.published == true || isAdmin());
+      allow create: if isAdmin()
+        && isValidId(videoId)
+        && isValidManagedVideo(request.resource.data, true);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'title',
+          'description',
+          'videoUrl',
+          'thumbnailUrl',
+          'sourceType',
+          'category',
+          'creatorName',
+          'sponsored',
+          'published',
+          'rightsConfirmed',
+          'updatedAt'
+        ])
+        && isValidManagedVideo(request.resource.data, false)
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+
+    match /withdrawalRequests/{requestId} {
+      allow get, list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn()
+        && isValidId(requestId)
+        && isValidWithdrawalRequestCreate(request.resource.data);
+      allow update: if isAdmin()
+        && isValidWithdrawalRequestReview(resource.data, request.resource.data);
+      allow delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    match /supportTickets/{ticketId} {
+      allow get, list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn()
+        && isValidId(ticketId)
+        && isValidSupportTicketCreate(request.resource.data);
+      allow update: if isAdmin()
+        && isValidSupportTicketReply(resource.data, request.resource.data);
+      allow delete: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // Verified admin-only read access for dashboard analytics (no regular user cross-read)
+    match /{path=**}/activities/{activityId} {
+      allow list: if isAdmin();
+    }
+
+    match /{path=**}/claimedVideos/{videoId} {
+      allow list: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // Default-Deny Catch-All
+    // -------------------------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

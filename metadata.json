@@ -1,0 +1,6 @@
+{
+  "name": "Arnab Earn",
+  "description": "DEMO ONLY — ভিডিও দেখে ডেমো কয়েন সংগ্রহ ও ডেমো ওয়ালেট/উত্তোলন প্রদর্শনী (আসল টাকা বা পেমেন্ট চালু নেই)।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

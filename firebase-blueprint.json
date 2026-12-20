@@ -1,0 +1,159 @@
+{
+  "databaseId": "ai-studio-android-arnabear-af1ecd18-3c14-4bf5-b676-d402b8b7c1f9",
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Server-managed administrator role assignment keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Administrator Firebase Auth UID" },
+        "grantedAt": { "type": "string", "format": "date-time", "description": "Timestamp when admin role was granted" }
+      },
+      "required": ["uid"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Isolated per-user profile and demo wallet counters. Strictly owner-only.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID (immutable)" },
+        "displayName": { "type": "string", "description": "User display name (editable by owner)" },
+        "email": { "type": "string", "description": "Google account email address (PII, owner-only)" },
+        "bio": { "type": "string", "description": "Optional short profile bio (0-160 chars)" },
+        "photoUrl": { "type": "string", "description": "Optional HTTPS avatar URL" },
+        "demoCoins": { "type": "integer", "description": "Accumulated demo coins (strictly demo, not real money). 1000 Coins = 100.00 BDT." },
+        "videosCompleted": { "type": "integer", "description": "Completed demo video count (demoCoins == videosCompleted * 2)" },
+        "withdrawRequestCount": { "type": "integer", "description": "Count of simulated demo withdrawal requests" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp (immutable)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last-updated timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "demoCoins", "videosCompleted", "withdrawRequestCount", "createdAt", "updatedAt"]
+    },
+    "ActivityRecord": {
+      "title": "ActivityRecord",
+      "description": "Immutable per-user demo earn or simulated withdrawal history record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID (immutable)" },
+        "type": { "type": "string", "enum": ["EARN", "WITHDRAW_DEMO"], "description": "Activity record type" },
+        "coinsDelta": { "type": "integer", "description": "2 for EARN, 0 for WITHDRAW_DEMO" },
+        "amountBdt": { "type": "number", "description": "Demo BDT value (0.20 for EARN, >= 100.0 for WITHDRAW_DEMO)" },
+        "paymentMethod": { "type": "string", "description": "bKash or Nagad for demo withdraw requests" },
+        "phoneNumber": { "type": "string", "description": "User-entered mobile number for demo withdraw requests" },
+        "title": { "type": "string", "description": "Display title in history" },
+        "videoId": { "type": "string", "description": "Optional library video ID when earned from a managed video" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp (immutable)" }
+      },
+      "required": ["userId", "type", "coinsDelta", "amountBdt", "paymentMethod", "phoneNumber", "title", "createdAt"]
+    },
+    "ClaimedVideoReward": {
+      "title": "ClaimedVideoReward",
+      "description": "Per-user duplicate demo reward lock keyed by managed video ID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID (immutable)" },
+        "videoId": { "type": "string", "description": "Managed video ID matching document ID (immutable)" },
+        "coinsAwarded": { "type": "integer", "description": "Always 2 demo coins" },
+        "claimedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of reward claim (immutable)" }
+      },
+      "required": ["userId", "videoId", "coinsAwarded", "claimedAt"]
+    },
+    "ManagedVideo": {
+      "title": "ManagedVideo",
+      "description": "Authorized external video library item or sponsored content managed by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Video title" },
+        "description": { "type": "string", "description": "Video description" },
+        "videoUrl": { "type": "string", "description": "Authorized HTTPS video URL (Pexels, Pixabay, or Creator)" },
+        "thumbnailUrl": { "type": "string", "description": "Optional HTTPS thumbnail URL" },
+        "sourceType": { "type": "string", "enum": ["PEXELS", "PIXABAY", "CREATOR"], "description": "Authorized source type" },
+        "category": { "type": "string", "description": "Video category label" },
+        "creatorName": { "type": "string", "description": "Creator attribution name" },
+        "sponsored": { "type": "boolean", "description": "Whether this item is sponsored content (zero rewards)" },
+        "published": { "type": "boolean", "description": "Whether visible to regular users" },
+        "rightsConfirmed": { "type": "boolean", "description": "Admin confirmed sharing rights (must be true)" },
+        "createdBy": { "type": "string", "description": "Admin UID who created the record (immutable)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp (immutable)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last-updated timestamp" }
+      },
+      "required": ["title", "description", "videoUrl", "thumbnailUrl", "sourceType", "category", "creatorName", "sponsored", "published", "rightsConfirmed", "createdBy", "createdAt", "updatedAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "DEMO ONLY withdrawal request record. Users create PENDING requests and read only their own; verified admins review and update status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID (immutable)" },
+        "userDisplayName": { "type": "string", "description": "Requester display name (immutable)" },
+        "userEmail": { "type": "string", "description": "Requester email address (immutable)" },
+        "paymentMethod": { "type": "string", "enum": ["বিকাশ", "নগদ"], "description": "Demo payment method label" },
+        "demoNumber": { "type": "string", "description": "Demo placeholder payment number (do not enter real payment details)" },
+        "coinsRequested": { "type": "integer", "description": "Demo coins balance at request time (>= 1000)" },
+        "amountBdt": { "type": "number", "description": "Simulated demo BDT equivalent (>= 100.0)" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"], "description": "Review status (PENDING on create; admin updates)" },
+        "demoOnly": { "type": "boolean", "description": "Always true — no real money or payment processing" },
+        "adminNote": { "type": "string", "description": "Optional note from admin reviewer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp (immutable)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last-updated timestamp" },
+        "reviewedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of admin review" },
+        "reviewedBy": { "type": "string", "description": "Admin UID who last reviewed the request" }
+      },
+      "required": ["userId", "userDisplayName", "userEmail", "paymentMethod", "demoNumber", "coinsRequested", "amountBdt", "status", "demoOnly", "adminNote", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Private per-user help and support request. Users create OPEN tickets and read only their own; verified admins review and reply.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID (immutable)" },
+        "userDisplayName": { "type": "string", "description": "Requester display name (immutable)" },
+        "userEmail": { "type": "string", "description": "Requester email address (immutable)" },
+        "category": { "type": "string", "enum": ["GENERAL", "DEMO_COINS", "WITHDRAWAL", "ACCOUNT", "BUG"], "description": "Support topic category" },
+        "subject": { "type": "string", "description": "Ticket subject (3-120 chars)" },
+        "message": { "type": "string", "description": "Detailed support message (10-1500 chars)" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"], "description": "Support status (OPEN on create; admin updates)" },
+        "demoOnly": { "type": "boolean", "description": "Always true — demo earning app support notice" },
+        "adminReply": { "type": "string", "description": "Optional reply from verified admin" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp (immutable)" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last-updated timestamp" },
+        "repliedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last admin reply" },
+        "repliedBy": { "type": "string", "description": "Admin UID who replied" }
+      },
+      "required": ["userId", "userDisplayName", "userEmail", "category", "subject", "message", "status", "demoOnly", "adminReply", "createdAt", "updatedAt"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Read own role doc only; client writes denied."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Isolated per-user profile and demo wallet summary (owner read/write; verified admin read-only for dashboard)."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityRecord" },
+      "description": "Immutable per-user earn and demo withdraw history (owner read/create/delete; verified admin collectionGroup list for analytics)."
+    },
+    "/users/{userId}/claimedVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/ClaimedVideoReward" },
+      "description": "Per-user once-per-video demo reward claim lock (owner read/create/delete; verified admin collectionGroup list for video performance)."
+    },
+    "/managedVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/ManagedVideo" },
+      "description": "Shared video library (signed-in users read published; verified admins read all and manage CRUD)."
+    },
+    "/withdrawalRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Demo-only withdrawal requests (users read/create own PENDING; verified admins read all and update status)."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Private support requests (users create/read/delete own; verified admins read all and update status/reply)."
+    }
+  }
+}

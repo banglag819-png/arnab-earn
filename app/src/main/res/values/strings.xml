@@ -1,0 +1,295 @@
+<resources>
+    <string name="app_name">Arnab Earn</string>
+    <string name="demo_badge">ডেমো</string>
+    <string name="demo_mode_subtitle">ডেমো কয়েন সিস্টেম — আসল টাকা নয়</string>
+
+    <!-- Navigation -->
+    <string name="nav_earn">আর্ন</string>
+    <string name="nav_wallet">ওয়ালেট</string>
+    <string name="nav_history">ইতিহাস</string>
+    <string name="nav_admin">অ্যাডমিন</string>
+
+    <!-- Earn Screen -->
+    <string name="welcome_title">Welcome to Arnab Earn</string>
+    <string name="welcome_subtitle">ভিডিও দেখে কয়েন সংগ্রহ করো</string>
+    <string name="your_points_label">তোমার কয়েন</string>
+    <string name="demo_balance_label">ডেমো ব্যালেন্স</string>
+    <string name="videos_watched_label">ভিডিও সম্পন্ন</string>
+    <string name="rate_info">1000 Coins = ৳100.00</string>
+    <string name="btn_watch_video">ভিডিও দেখো (+2 Coins)</string>
+    <string name="btn_video_complete">ভিডিও দেখা সম্পন্ন</string>
+    <string name="watching_video_title">ডেমো ভিডিও চলছে...</string>
+    <string name="watching_video_hint">আরও %1$d সেকেন্ড বাকি</string>
+    <string name="msg_default_demo">ডেমো কয়েন সিস্টেম</string>
+    <string name="msg_points_added">২ ডেমো কয়েন যোগ হয়েছে!</string>
+    <string name="goal_section_title">উত্তোলনের লক্ষ্য</string>
+    <string name="goal_progress_format">৳%1$s / ৳100.00</string>
+    <string name="goal_coins_format">%1$d / 1000 Coins</string>
+    <string name="goal_remaining_format">আরও %1$d Coins (৳%2$s) বাকি আছে</string>
+    <string name="goal_reached">অভিনন্দন! ১০০০ Coins লক্ষ্য পূর্ণ হয়েছে</string>
+    <string name="quick_videos_title">আজকের ডেমো ভিডিও</string>
+    <string name="recent_activity_title">সাম্প্রতিক কার্যক্রম</string>
+    <string name="see_all">সব দেখো</string>
+    <string name="quick_claim_hint">তাৎক্ষণিক ডেমো কয়েন</string>
+    <string name="earn_demo_action_label">ডেমো ভিডিও রিওয়ার্ড (+2 Coins)</string>
+
+    <!-- Published & Sponsored Sections -->
+    <string name="published_videos_title">ভিডিও লাইব্রেরি</string>
+    <string name="published_videos_subtitle">ক্যাটাগরি ও সার্চ করে প্রকাশিত ভিডিও দেখুন</string>
+    <string name="video_search_placeholder">ভিডিও খুঁজুন (শিরোনাম, ক্যাটাগরি)...</string>
+    <string name="published_empty_title">এখনও কোনো প্রকাশিত ভিডিও নেই</string>
+    <string name="published_empty_subtitle">অ্যাডমিন প্যানেল থেকে অনুমোদিত Pexels, Pixabay বা ক্রিয়েটর লিঙ্ক যোগ ও প্রকাশ করুন।</string>
+    <string name="search_empty_title">কোনো ভিডিও মেলেনি</string>
+    <string name="search_empty_subtitle">অন্য শব্দ বা অন্য ক্যাটাগরি দিয়ে আবার খুঁজে দেখুন।</string>
+    <string name="btn_clear_search">সার্চ মুছুন</string>
+    <string name="sponsored_section_title">স্পনসরড কনটেন্ট</string>
+    <string name="sponsored_badge">স্পনসরড</string>
+    <string name="sponsored_no_reward_note">স্পনসরড কনটেন্ট বা বিজ্ঞাপন দেখলে কোনো ডেমো কয়েন দেওয়া হয় না।</string>
+    <string name="btn_watch_external">ভিডিও প্লে করো</string>
+    <string name="btn_open_sponsored">লিংক দেখো</string>
+    <string name="btn_claim_library_coin">সম্পন্ন (+2 Coins)</string>
+    <string name="library_reward_claimed">সংগৃহীত</string>
+    <string name="btn_open_admin">অ্যাডমিন প্যানেল</string>
+    <string name="external_link_notice">নিরাপদ বাহ্যিক লিঙ্ক — কোনো ভিডিও ডাউনলোড বা রিপাবলিশ করা হয় না।</string>
+    <string name="preview_dialog_no_reward">এই ভিডিওটি বাহ্যিক অনুমোদিত উৎস থেকে খোলা হবে। তৃতীয় পক্ষের বিজ্ঞাপন বা ভিউ বাড়ানোর জন্য কোনো কয়েন দেওয়া হয় না।</string>
+    <string name="preview_dialog_library_reward_hint">একটি প্রকাশিত ভিডিওর জন্য শুধুমাত্র একবার +2 ডেমো Coins সংগ্রহ করা যাবে।</string>
+    <string name="preview_dialog_creator_format">উৎস / ক্রিয়েটর: %1$s</string>
+
+    <!-- Wallet Screen -->
+    <string name="wallet_title">My Wallet</string>
+    <string name="wallet_card_subtitle">অর্নাব ডেমো ওয়ালেট</string>
+    <string name="wallet_threshold_info">৫০০টি ভিডিও = ১০০০ Coins (৳১০০.০০) হলে উত্তোলনের আবেদন করা যাবে।</string>
+    <string name="conversion_title">কয়েন কনভার্সন রেট</string>
+    <string name="video_goal_info">১ ভিডিও = 2 Coins (৳0.20)  •  500 ভিডিও = 1000 Coins (৳100.00)</string>
+    <string name="payment_method_label">পেমেন্ট মাধ্যম নির্বাচন করো</string>
+    <string name="method_bkash">বিকাশ</string>
+    <string name="method_nagad">নগদ</string>
+    <string name="phone_input_label">বিকাশ / নগদ নম্বর</string>
+    <string name="phone_input_placeholder">01XXXXXXXXX</string>
+    <string name="phone_error_invalid">সঠিক ১১ সংখ্যার মোবাইল নম্বর দাও (01 দিয়ে শুরু)</string>
+    <string name="btn_withdraw_request">Withdraw Request</string>
+    <string name="msg_withdraw_demo_notice">এটি শুধু ডেমো। আসল টাকা উত্তোলন চালু নেই।</string>
+    <string name="withdraw_dialog_title">ডেমো আবেদন গৃহীত</string>
+    <string name="withdraw_dialog_body">এটি শুধু ডেমো। আসল টাকা উত্তোলন চালু নেই।\n\nমাধ্যম: %1$s\nনম্বর: %2$s\nডেমো ব্যালেন্স: ৳%3$s</string>
+    <string name="btn_ok">ঠিক আছে</string>
+    <string name="wallet_stats_earned">মোট ডেমো কয়েন</string>
+    <string name="wallet_stats_requests">ডেমো আবেদন</string>
+    <string name="wallet_disclaimer_title">গুরুত্বপূর্ণ তথ্য</string>
+    <string name="wallet_disclaimer_body">এই অ্যাপের সব কয়েন ও টাকা শুধুমাত্র প্রদর্শনের জন্য ডেমো হিসেবে সংরক্ষিত হয়। কোনো প্রকৃত অর্থ লেনদেন বা উত্তোলন চালু নেই।</string>
+
+    <!-- History Screen -->
+    <string name="history_title">ইতিহাস</string>
+    <string name="filter_all">সব</string>
+    <string name="filter_earn">কয়েন</string>
+    <string name="filter_withdraw">উত্তোলন</string>
+    <string name="empty_history_title">এখনও কোনো কার্যক্রম নেই</string>
+    <string name="empty_history_subtitle">আর্ন স্ক্রিনে গিয়ে প্রথম ভিডিও দেখে +2 Coins সংগ্রহ করো।</string>
+    <string name="btn_go_earn">কয়েন সংগ্রহ করো</string>
+    <string name="btn_reset_demo">ডেমো ডেটা রিসেট</string>
+    <string name="reset_dialog_title">ডেমো ডেটা মুছবে?</string>
+    <string name="reset_dialog_body">তোমার সব ডেমো কয়েন ও ইতিহাস শূন্য থেকে শুরু হবে।</string>
+    <string name="btn_cancel">বাতিল</string>
+    <string name="btn_confirm_reset">রিসেট করো</string>
+    <string name="record_video_title">ভিডিও দেখা সম্পন্ন</string>
+    <string name="record_video_subtitle">ডেমো রিওয়ার্ড ভিডিও</string>
+    <string name="record_withdraw_title">%1$s ডেমো উত্তোলন</string>
+    <string name="record_withdraw_status">ডেমো (চালু নেই)</string>
+
+    <!-- Admin Video Management -->
+    <string name="admin_title">ভিডিও ম্যানেজমেন্ট</string>
+    <string name="admin_stat_total">মোট</string>
+    <string name="admin_stat_published">প্রকাশিত</string>
+    <string name="admin_stat_draft">ড্রাফট</string>
+    <string name="admin_stat_sponsored">স্পনসরড</string>
+    <string name="admin_filter_all">সব</string>
+    <string name="admin_filter_published">প্রকাশিত</string>
+    <string name="admin_filter_draft">ড্রাফট</string>
+    <string name="admin_filter_sponsored">স্পনসরড</string>
+    <string name="admin_add_video">ভিডিও যোগ</string>
+    <string name="admin_add_sponsored">স্পনসরড যোগ</string>
+    <string name="admin_editor_add_title">নতুন ভিডিও যোগ করুন</string>
+    <string name="admin_editor_edit_title">ভিডিও সম্পাদনা করুন</string>
+    <string name="admin_field_title">ভিডিও শিরোনাম</string>
+    <string name="admin_field_title_hint">যেমন: প্রকৃতির সুন্দর দৃশ্য</string>
+    <string name="admin_field_source">ভিডিওর অনুমোদিত উৎস</string>
+    <string name="admin_field_category">ভিডিও ক্যাটাগরি</string>
+    <string name="admin_search_placeholder">ভিডিও ম্যানেজার সার্চ...</string>
+    <string name="admin_source_pexels">Pexels</string>
+    <string name="admin_source_pixabay">Pixabay</string>
+    <string name="admin_source_creator">ক্রিয়েটর</string>
+    <string name="admin_field_video_url">ভিডিও লিঙ্ক (HTTPS)</string>
+    <string name="admin_field_video_url_hint_pexels">https://www.pexels.com/video/...</string>
+    <string name="admin_field_video_url_hint_pixabay">https://pixabay.com/videos/...</string>
+    <string name="admin_field_video_url_hint_creator">https://creator-site.com/video</string>
+    <string name="admin_field_thumbnail_url">থাম্বনেইল লিঙ্ক (HTTPS, ঐচ্ছিক)</string>
+    <string name="admin_field_creator">ক্রিয়েটর / উৎসের নাম (ঐচ্ছিক)</string>
+    <string name="admin_field_description">ভিডিও বিবরণ</string>
+    <string name="admin_toggle_sponsored">স্পনসরড কনটেন্ট হিসেবে চিহ্নিত করুন</string>
+    <string name="admin_toggle_sponsored_hint">আলাদা সেকশনে দেখানো হবে এবং কোনো কয়েন দেওয়া হবে না।</string>
+    <string name="admin_toggle_publish">এখনই প্রকাশ করুন</string>
+    <string name="admin_toggle_publish_hint">বন্ধ রাখলে ড্রাফট হিসেবে সেভ হবে।</string>
+    <string name="admin_rights_checkbox">আমি নিশ্চিত করছি যে এই অনুমোদিত লিঙ্কটি শেয়ার করার অনুমতি আমার আছে এবং এটি কপিরাইট লঙ্ঘন করে না।</string>
+    <string name="admin_btn_save">সংরক্ষণ করুন</string>
+    <string name="admin_btn_update">আপডেট করুন</string>
+    <string name="admin_action_publish">প্রকাশ</string>
+    <string name="admin_action_unpublish">ড্রাফট</string>
+    <string name="admin_status_published">প্রকাশিত</string>
+    <string name="admin_status_draft">ড্রাফট</string>
+    <string name="admin_empty_title">কোনো ভিডিও রেকর্ড পাওয়া যায়নি</string>
+    <string name="admin_empty_subtitle">উপরের বোতামে ট্যাপ করে অনুমোদিত Pexels, Pixabay অথবা ক্রিয়েটর ভিডিও লিঙ্ক যোগ করুন।</string>
+    <string name="admin_delete_title">ভিডিও মুছে ফেলবেন?</string>
+    <string name="admin_delete_body">\"%1$s\" ডাটাবেস থেকে স্থায়ীভাবে মুছে যাবে।</string>
+    <string name="admin_btn_delete">মুছুন</string>
+    <string name="admin_policy_title">কনটেন্ট ও কমপ্লায়েন্স নীতি</string>
+    <string name="admin_policy_body">শুধুমাত্র অনুমোদিত Pexels, Pixabay এবং ক্রিয়েটর লিঙ্ক যুক্ত করুন। অনুমতি ছাড়া ভিডিও ডাউনলোড বা রিপাবলিশ করা যাবে না। তৃতীয় পক্ষের বিজ্ঞাপন দেখা বা কৃত্রিমভাবে ভিউ বাড়ানোর জন্য কোনো কয়েন দেওয়া হয় না। ডেমো কয়েন ও আসল টাকা সম্পূর্ণ আলাদা।</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_app_logo">Arnab Earn লোগো</string>
+    <string name="cd_earn_hero">ভিডিও দেখে কয়েন সংগ্রহের ইলাস্ট্রেশন</string>
+    <string name="cd_wallet_banner">ডেমো ওয়ালেট কার্ড ব্যাকগ্রাউন্ড</string>
+    <string name="cd_reset_button">ডেমো ডেটা রিসেট করো</string>
+    <string name="cd_points_coin">কয়েন আইকন</string>
+    <string name="cd_video_thumbnail">ভিডিও থাম্বনেইল</string>
+    <string name="cd_edit_video">ভিডিও সম্পাদনা করো</string>
+    <string name="cd_delete_video">ভিডিও মুছে ফেলো</string>
+    <string name="cd_open_video">বাহ্যিক ভিডিও লিঙ্ক খোলো</string>
+    <string name="cd_sign_out">সাইন আউট করো</string>
+
+    <!-- Authentication & Account -->
+    <string name="auth_subtitle">তোমার আলাদা অ্যাকাউন্ট ও নিরাপদ ডেমো ওয়ালেট</string>
+    <string name="auth_card_title">Google অ্যাকাউন্ট দিয়ে নিরাপদে শুরু করো</string>
+    <string name="auth_feature_wallet_title">ব্যক্তিগত ওয়ালেট সুরক্ষা</string>
+    <string name="auth_feature_wallet_sub">প্রতিটি ব্যবহারকারীর কয়েন ও ইতিহাস আলাদাভাবে সুরক্ষিত থাকে।</string>
+    <string name="auth_feature_library_title">প্রকাশিত ভিডিও লাইব্রেরি</string>
+    <string name="auth_feature_library_sub">প্রতিটি প্রকাশিত ভিডিওতে একবার +2 ডেমো Coins সংগ্রহ করো।</string>
+    <string name="auth_feature_cloud_title">ক্লাউড সিঙ্ক ও ডুপ্লিকেট প্রতিরোধ</string>
+    <string name="auth_feature_cloud_sub">ডেটা ক্লাউড ডাটাবেসে সংরক্ষিত থাকে — অন্য কেউ দেখতে পারবে না।</string>
+    <string name="auth_btn_google">Google দিয়ে সাইন ইন করো</string>
+    <string name="auth_signing_in">সাইন ইন হচ্ছে...</string>
+    <string name="auth_error_generic">সাইন ইন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করো।</string>
+    <string name="auth_error_cancelled">সাইন ইন বাতিল করা হয়েছে।</string>
+    <string name="auth_demo_notice">DEMO ONLY: এই অ্যাপের সব কয়েন, ব্যালেন্স ও উত্তোলন শুধু ডেমো। আসল টাকা উত্তোলন বা পেমেন্ট চালু নেই।</string>
+    <string name="account_card_title">সক্রিয় অ্যাকাউন্ট</string>
+    <string name="btn_sign_out">সাইন আউট</string>
+    <string name="sign_out_dialog_title">সাইন আউট করবে?</string>
+    <string name="sign_out_dialog_body">তোমার ডেমো কয়েন ও ইতিহাস ক্লাউড অ্যাকাউন্টে নিরাপদ থাকবে। আবার Google দিয়ে সাইন ইন করলেই ফিরে পাবে।</string>
+    <string name="admin_restricted_title">অ্যাডমিন অনুমতি প্রয়োজন</string>
+    <string name="admin_restricted_body">শুধুমাত্র অনুমোদিত অ্যাডমিন অ্যাকাউন্ট ভিডিও যোগ, সম্পাদনা, প্রকাশ বা মুছে ফেলতে পারবে।</string>
+
+    <!-- Demo Withdrawal System & Admin Review -->
+    <string name="demo_only_badge">DEMO ONLY</string>
+    <string name="withdraw_demo_input_warning">শুধু ডেমো নম্বর ব্যবহার করো। আসল বিকাশ/নগদ নম্বর বা ব্যক্তিগত পেমেন্ট তথ্য দিও না।</string>
+    <string name="btn_use_demo_number">ডেমো নম্বর বসাও (01700000000)</string>
+    <string name="withdraw_history_title">উত্তোলনের আবেদনের ইতিহাস</string>
+    <string name="withdraw_history_empty">এখনও কোনো ডেমো উত্তোলনের আবেদন নেই। ১০০০ demo Coins হলে প্রথম ডেমো আবেদন করতে পারবে।</string>
+    <string name="withdraw_demo_number_format">ডেমো নম্বর: %1$s</string>
+    <string name="status_pending">অপেক্ষমাণ</string>
+    <string name="status_approved">অনুমোদিত</string>
+    <string name="status_rejected">প্রত্যাখ্যাত</string>
+    <string name="admin_tab_videos">ভিডিও</string>
+    <string name="admin_tab_withdrawals">উত্তোলন</string>
+    <string name="admin_withdraw_demo_notice">DEMO ONLY: এখানে কোনো আসল টাকা পাঠানো হয় না এবং আসল পেমেন্ট তথ্য সংগ্রহ করা হয় না।</string>
+    <string name="admin_withdraw_empty_title">কোনো ডেমো উত্তোলনের আবেদন নেই</string>
+    <string name="admin_withdraw_empty_sub">ব্যবহারকারীরা ১০০০ demo Coins-এর পর আবেদন করলে এখানে দেখা যাবে।</string>
+    <string name="admin_note_prefix">অ্যাডমিন নোট: %1$s</string>
+    <string name="admin_action_approve">অনুমোদন</string>
+    <string name="admin_action_reject">প্রত্যাখ্যান</string>
+    <string name="admin_review_dialog_title">স্ট্যাটাস: %1$s</string>
+    <string name="admin_review_dialog_body">আবেদনকারী: %1$s\nমাধ্যম: %2$s (ডেমো নম্বর: %3$s)\nডেমো পরিমাণ: ৳%4$s</string>
+    <string name="admin_review_note_label">অ্যাডমিন নোট (ঐচ্ছিক)</string>
+    <string name="admin_review_note_hint">যেমন: ডেমো যাচাই সম্পন্ন</string>
+    <string name="admin_review_confirm_btn">নিশ্চিত করো</string>
+
+    <!-- Admin Dashboard -->
+    <string name="admin_tab_dashboard">ড্যাশবোর্ড</string>
+    <string name="dashboard_overview_title">অ্যাডমিন ড্যাশবোর্ড</string>
+    <string name="cd_dashboard_refresh">ড্যাশবোর্ড রিফ্রেশ করো</string>
+    <string name="kpi_total_users">মোট ইউজার</string>
+    <string name="kpi_registered_accounts">নিবন্ধিত অ্যাকাউন্ট</string>
+    <string name="kpi_total_videos_watched">ভিডিও দেখা হয়েছে</string>
+    <string name="kpi_completed_clips">মোট সম্পন্ন ভিডিও</string>
+    <string name="kpi_total_demo_coins">মোট ডেমো কয়েন</string>
+    <string name="kpi_pending_withdrawals">অপেক্ষমাণ উত্তোলন</string>
+    <string name="kpi_tap_to_review">রিভিউ করতে ট্যাপ করো</string>
+    <string name="dashboard_activity_title">দৈনিক ও মাসিক কার্যক্রম</string>
+    <string name="period_daily">দৈনিক</string>
+    <string name="period_monthly">মাসিক</string>
+    <string name="dashboard_videos_label">ভিডিও</string>
+    <string name="dashboard_coins_label">ডেমো কয়েন</string>
+    <string name="dashboard_withdrawals_label">আবেদন</string>
+    <string name="dashboard_demo_notice">DEMO ONLY: ড্যাশবোর্ডের সব কয়েন, টাকা ও উত্তোলন পরিসংখ্যান শুধুমাত্র ডেমো হিসাব — কোনো আসল অর্থ জড়িত নয়।</string>
+    <string name="dashboard_users_title">ইউজার তালিকা (%1$d)</string>
+    <string name="dashboard_user_search_hint">নাম বা ইমেইল দিয়ে ইউজার খুঁজুন...</string>
+    <string name="dashboard_users_empty">কোনো ইউজার মেলেনি।</string>
+    <string name="dashboard_user_stats_format">ভিডিও: %1$d  •  আবেদন: %2$d</string>
+    <string name="dashboard_video_perf_title">ভিডিও পারফরম্যান্স</string>
+    <string name="dashboard_video_perf_empty">এখনও কোনো ভিডিও পারফরম্যান্স ডেটা নেই।</string>
+    <string name="dashboard_perf_claims_label">সম্পন্ন</string>
+
+    <!-- User Profile & Support -->
+    <string name="nav_profile">প্রোফাইল</string>
+    <string name="profile_title">আমার প্রোফাইল</string>
+    <string name="profile_edit_btn">প্রোফাইল সম্পাদনা</string>
+    <string name="profile_member_since">যোগদানের তারিখ: %1$s</string>
+    <string name="profile_bio_empty">নিজের সম্পর্কে ছোট একটি পরিচিতি যোগ করো।</string>
+    <string name="profile_stats_demo_label">ডেমো অ্যাকাউন্ট সারাংশ (DEMO ONLY)</string>
+    <string name="profile_stat_coins">ডেমো কয়েন</string>
+    <string name="profile_stat_videos">ভিডিও দেখা</string>
+    <string name="profile_stat_withdraws">ডেমো আবেদন</string>
+    <string name="profile_details_title">অ্যাকাউন্ট তথ্য</string>
+    <string name="profile_field_name">প্রোফাইল নাম</string>
+    <string name="profile_field_name_hint">তোমার নাম লিখো</string>
+    <string name="profile_field_bio">সংক্ষিপ্ত পরিচিতি (ঐচ্ছিক)</string>
+    <string name="profile_field_bio_hint">যেমন: ডেমো অ্যাপ পরীক্ষক, ঢাকা</string>
+    <string name="profile_field_email">ইমেইল ঠিকানা</string>
+    <string name="profile_email_protected_note">গুগল অ্যাকাউন্টের ইমেইল নিরাপত্তার জন্য পরিবর্তনযোগ্য নয়।</string>
+    <string name="profile_edit_dialog_title">প্রোফাইল সম্পাদনা করো</string>
+    <string name="profile_btn_restore_google_name">গুগল নাম ব্যবহার করো</string>
+    <string name="profile_btn_save">সংরক্ষণ করো</string>
+    <string name="profile_saving">সংরক্ষণ হচ্ছে...</string>
+    <string name="profile_verified_badge">নিরাপদ অ্যাকাউন্ট</string>
+    <string name="profile_admin_badge">ভেরিফায়েড অ্যাডমিন</string>
+    <string name="profile_demo_notice">DEMO ONLY: সব কয়েন, ব্যালেন্স ও উত্তোলনের হিসাব শুধুমাত্র ডেমো। আসল অর্থ লেনদেন চালু নেই।</string>
+    <string name="profile_menu_support_title">সাহায্য ও সাপোর্ট</string>
+    <string name="profile_menu_support_sub">FAQ দেখুন বা সরাসরি সাপোর্ট বার্তা পাঠান</string>
+    <string name="profile_menu_privacy_title">গোপনীয়তা নীতি ও নিরাপত্তা</string>
+    <string name="profile_menu_privacy_sub">ব্যক্তিগত ডেটা ও ডেমো নীতিমালা জানুন</string>
+    <string name="profile_app_info_title">অ্যাপ তথ্য</string>
+    <string name="profile_app_version_format">ভার্সন %1$s (%2$d)</string>
+    <string name="profile_app_platform">Android • Arnab Earn</string>
+
+    <!-- Help & Support -->
+    <string name="support_title">সাহায্য ও সাপোর্ট</string>
+    <string name="support_hero_title">কীভাবে সাহায্য করতে পারি?</string>
+    <string name="support_hero_sub">সাধারণ প্রশ্নের উত্তর দেখুন অথবা আপনার প্রশ্ন আমাদের পাঠান।</string>
+    <string name="support_demo_notice">DEMO ONLY: নিরাপত্তার জন্য সাপোর্ট বার্তায় কখনো পাসওয়ার্ড বা আসল পেমেন্ট নম্বর লিখবেন না।</string>
+    <string name="support_faq_title">সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</string>
+    <string name="support_form_title">সাপোর্টে যোগাযোগ করো</string>
+    <string name="support_category_label">বিষয়ের ধরন</string>
+    <string name="support_subject_label">বিষয়</string>
+    <string name="support_subject_hint">যেমন: ডেমো কয়েন হিসাব সম্পর্কে প্রশ্ন</string>
+    <string name="support_message_label">বিস্তারিত বার্তা</string>
+    <string name="support_message_hint">তোমার প্রশ্ন বা সমস্যার বিস্তারিত এখানে লিখো...</string>
+    <string name="support_btn_submit">বার্তা পাঠাও</string>
+    <string name="support_submitting">পাঠানো হচ্ছে...</string>
+    <string name="support_tickets_title">আমার সাপোর্ট টিকিট (%1$d)</string>
+    <string name="support_tickets_empty">এখনও কোনো সাপোর্ট বার্তা পাঠানো হয়নি।</string>
+    <string name="support_admin_reply_prefix">অ্যাডমিন উত্তর: %1$s</string>
+    <string name="cd_back">ফিরে যাও</string>
+    <string name="cd_profile_avatar">প্রোফাইল ছবি</string>
+    <string name="cd_edit_profile">প্রোফাইল সম্পাদনা করো</string>
+    <string name="cd_expand_faq">উত্তর দেখাও বা লুকাও</string>
+
+    <!-- Privacy Policy Dialog -->
+    <string name="privacy_title">গোপনীয়তা নীতি</string>
+    <string name="privacy_close">বন্ধ করো</string>
+    <string name="privacy_section_demo_title">১. DEMO ONLY আর্নিং সিস্টেম</string>
+    <string name="privacy_section_demo_body">Arnab Earn-এর সব কয়েন, ৳ ব্যালেন্স ও বিকাশ/নগদ উত্তোলনের আবেদন শুধুমাত্র প্রদর্শনের জন্য ডেমো (DEMO ONLY)। কোনো আসল টাকা পাঠানো বা গ্রহণ করা হয় না।</string>
+    <string name="privacy_section_data_title">২. ব্যক্তিগত ডেটা ও ওয়ালেট সুরক্ষা</string>
+    <string name="privacy_section_data_body">প্রতিটি ব্যবহারকারীর অ্যাকাউন্ট Google Sign-In দিয়ে সুরক্ষিত এবং প্রত্যেকের ডেমো ওয়ালেট, ইতিহাস, উত্তোলন ও সাপোর্ট টিকিট আলাদাভাবে সংরক্ষিত থাকে। অন্য কোনো ব্যবহারকারী আপনার ব্যক্তিগত তথ্য দেখতে পারে না।</string>
+    <string name="privacy_section_video_title">৩. অনুমোদিত ভিডিও ও বাহ্যিক লিঙ্ক</string>
+    <string name="privacy_section_video_body">অ্যাপে শুধুমাত্র অনুমোদিত Pexels, Pixabay ও ক্রিয়েটর ভিডিও লিঙ্ক ব্যবহার করা হয়। কোনো কপিরাইটযুক্ত ভিডিও ডাউনলোড বা রিপাবলিশ করা হয় না।</string>
+    <string name="privacy_section_support_title">৪. সাপোর্ট ও যোগাযোগ</string>
+    <string name="privacy_section_support_body">সাপোর্ট ফর্মে জমা দেওয়া বার্তা কেবল আপনার অ্যাকাউন্টে এবং ভেরিফায়েড অ্যাডমিন রিভিউয়ের জন্য নিরাপদে সংরক্ষিত থাকে। অনুগ্রহ করে কখনো পাসওয়ার্ড বা আসল পেমেন্ট তথ্য শেয়ার করবেন না।</string>
+    <string name="privacy_version_note">সর্বশেষ আপডেট: ভার্সন %1$s (%2$d)</string>
+</resources>
